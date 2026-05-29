@@ -337,6 +337,7 @@ For the local Whisper path, `./setup.sh` now handles the full repo-local setup:
 ### App Issues
 
 - **Electron won't start or shows blank window (Linux)**
+  - If you see `FATAL:setuid_sandbox_host.cc` error, run with `npm start` (it now includes `--no-sandbox` by default).
   - Try: `npm run dev`
   - Ensure X11/XWayland is available if running in headless environments
 
