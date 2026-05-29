@@ -1033,7 +1033,7 @@ Remember: Be intelligent about filtering - only provide detailed responses when 
         }]
       };
 
-      this.applyGenerationDefaults(testRequest, { temperature: 0, maxOutputTokens: 10 });
+      this.applyGenerationDefaults(testRequest, { temperature: 0, maxOutputTokens: 100 });
 
       const startTime = Date.now();
       const result = await this.model.generateContent(testRequest);
