@@ -127,9 +127,18 @@ ensure_env_file() {
 upsert_env() {
   local key="$1"
   local value="$2"
+  local tmp_file
 
   if grep -q "^${key}=" .env 2>/dev/null; then
-    perl -0pi -e "s/^${key}=.*\$/${key}=${value}/m" .env
+    tmp_file=$(mktemp ".env.tmp.XXXXXX")
+    awk -v key="$key" -v value="$value" '
+      $0 ~ "^" key "=" {
+        print key "=" value
+        next
+      }
+      { print }
+    ' .env > "$tmp_file"
+    mv "$tmp_file" .env
   else
     printf "%s=%s\n" "$key" "$value" >> .env
   fi
